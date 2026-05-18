@@ -20,7 +20,6 @@ import {
   FileCode,
   MessageSquare,
   AlertTriangle,
-  FileDown,
   Layers,
   Clock,
   Coins
@@ -28,7 +27,7 @@ import {
 
 interface ServiceItem {
   no: number;
-  icon: React.ComponentType<any>;
+  icon: React.ComponentType<{ className?: string }>;
   title: string;
   price: string;
   time: string;

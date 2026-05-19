@@ -38,7 +38,7 @@ export default function Footer() {
                 Dreamzinc
               </span>
               <p className="text-sm text-muted-foreground leading-relaxed max-w-xs font-medium">
-                Solusi cerdas untuk tugas, skripsi, dan ujian online. Kami hadir untuk membantu kesuksesan akademik Anda dengan profesional, aman, dan tepercaya.
+                Solusi cerdas untuk pembuatan website, prototype IoT, aplikasi mobile, desain PCB, desain 3D/casing, serta laporan/proposal magang dan tugas akhir. Kami hadir untuk membantu kesuksesan akademik dan teknis Anda.
               </p>
             </div>
 

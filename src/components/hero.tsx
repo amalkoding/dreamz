@@ -6,14 +6,7 @@ import {
   ArrowRight,
   Star,
   Clock,
-  Users,
-  CheckCircle2,
-  ShieldCheck,
-  Code,
-  BarChart3,
-  Presentation,
-  Languages,
-  Laptop
+  Users
 } from "lucide-react";
 
 export default function Hero() {
@@ -23,74 +16,6 @@ export default function Hero() {
       {/* Background Mesh Glows */}
       <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[55vw] h-[55vw] rounded-full bg-primary/10 blur-[130px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[55vw] h-[55vw] rounded-full bg-accent/10 blur-[130px] pointer-events-none" />
-
-      {/* 7 FLOATING GLASSMORPHIC CARDS (Visible on Desktop lg/xl screens) */}
-      
-      {/* Card 1: Top-Left (Skripsi) */}
-      <div className="absolute left-[4%] top-[18%] hidden lg:flex items-center gap-3 p-3.5 rounded-2xl border border-border/85 bg-card/65 backdrop-blur-md shadow-lg animate-float-slow select-none max-w-[220px] transition-all duration-300">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-          <CheckCircle2 className="h-5 w-5" />
-        </span>
-        <div>
-          <div className="text-[11px] font-extrabold text-foreground leading-tight">Skripsi S1 Lengkap</div>
-          <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">Bab 1–5: Selesai! ✨</div>
-        </div>
-      </div>
-
-      {/* Card 2: Top-Right (Turnitin) */}
-      <div className="absolute right-[5%] top-[18%] hidden lg:flex items-center gap-3 p-3.5 rounded-2xl border border-border/85 bg-card/65 backdrop-blur-md shadow-lg animate-float-delay select-none max-w-[230px] transition-all duration-300">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-          <ShieldCheck className="h-5 w-5" />
-        </span>
-        <div>
-          <div className="text-[11px] font-extrabold text-foreground leading-tight">Cek Plagiasi Turnitin</div>
-          <div className="text-[10px] text-primary font-bold mt-0.5">Similarity: 8% (Aman ✅)</div>
-        </div>
-      </div>
-
-      {/* Card 3: Middle-Left (Coding) */}
-      <div className="absolute left-[2%] top-[45%] hidden lg:flex items-center gap-3 p-3.5 rounded-2xl border border-border/85 bg-card/65 backdrop-blur-md shadow-lg animate-float-delay select-none max-w-[220px] transition-all duration-300">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500">
-          <Code className="h-5 w-5" />
-        </span>
-        <div>
-          <div className="text-[11px] font-extrabold text-foreground leading-tight">Pemrograman & Web</div>
-          <div className="text-[10px] text-amber-500 font-bold mt-0.5">Build: Success (0.2s) 🚀</div>
-        </div>
-      </div>
-
-      {/* Card 4: Middle-Right (Olah Data) */}
-      <div className="absolute right-[3%] top-[45%] hidden lg:flex items-center gap-3 p-3.5 rounded-2xl border border-border/85 bg-card/65 backdrop-blur-md shadow-lg animate-float-slow select-none max-w-[210px] transition-all duration-300">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-          <BarChart3 className="h-5 w-5" />
-        </span>
-        <div>
-          <div className="text-[11px] font-extrabold text-foreground leading-tight">Olah Data & SPSS</div>
-          <div className="text-[10px] text-primary font-bold mt-0.5">Analisis: Teruji! 📊</div>
-        </div>
-      </div>
-
-      {/* Card 5: Bottom-Left (PPT Presentasi) */}
-      <div className="absolute left-[5%] bottom-[20%] hidden lg:flex items-center gap-3 p-3.5 rounded-2xl border border-border/85 bg-card/65 backdrop-blur-md shadow-lg animate-float-slow select-none max-w-[230px] transition-all duration-300">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
-          <Presentation className="h-5 w-5" />
-        </span>
-        <div>
-          <div className="text-[11px] font-extrabold text-foreground leading-tight">PPT Sidang Premium</div>
-          <div className="text-[10px] text-accent-foreground font-bold mt-0.5">Slide: Siap Presentasi 🎥</div>
-        </div>
-      </div>
-
-      {/* Card 6: Bottom-Right (Translation) */}
-      <div className="absolute right-[6%] bottom-[20%] hidden lg:flex items-center gap-3 p-3.5 rounded-2xl border border-border/85 bg-card/65 backdrop-blur-md shadow-lg animate-float-delay select-none max-w-[240px] transition-all duration-300">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pink-500/10 text-pink-600 dark:text-pink-400">
-          <Languages className="h-5 w-5" />
-        </span>
-        <div>
-          <div className="text-[11px] font-extrabold text-foreground leading-tight">Translate & Bahasa</div>
-          <div className="text-[10px] text-pink-600 dark:text-pink-400 font-bold mt-0.5">Abstrak: Indo ➜ Inggris 🌐</div>
-        </div>
-      </div>
 
       <div className="relative z-10 mx-auto max-w-4xl text-center space-y-8 md:space-y-10">
         
@@ -102,15 +27,15 @@ export default function Hero() {
 
         {/* Main Headline */}
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-foreground leading-[1.1] max-w-3xl mx-auto">
-          Stuck di Tugas atau{" "}
+          Stuck di Tugas Kuliah, Magang, atau{" "}
           <span className="bg-gradient-to-r from-primary to-accent-foreground bg-clip-text text-transparent">
-            Skripsi?
+            Tugas Akhir?
           </span>
         </h1>
 
         {/* Subtitle */}
         <p className="mx-auto max-w-xl text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed font-semibold">
-          500+ mahasiswa terbantu. Cepat, aman, mulai dari <span className="font-extrabold text-foreground">Rp25.000</span>.
+          100+ mahasiswa terbantu. Harga bersahabat mulai dari <span className="font-extrabold text-foreground">Rp190.000</span>. Bisa nego & bayar bertahap!
         </p>
 
         {/* CTAs */}
@@ -140,7 +65,7 @@ export default function Hero() {
               <Users className="h-5 w-5" />
             </div>
             <div className="text-left">
-              <div className="text-sm font-extrabold text-foreground">500+ Mahasiswa</div>
+              <div className="text-sm font-extrabold text-foreground">100+ Mahasiswa</div>
               <div className="text-xs text-muted-foreground">Telah Terbantu</div>
             </div>
           </div>

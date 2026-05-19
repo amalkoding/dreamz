@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dreamzinc | Jasa Joki Akademik",
-  description: "Solusi cerdas untuk tugas, skripsi, dan ujian online.",
+  title: "Dreamzinc | Layanan Tugas Kuliah, Magang & Tugas Akhir",
+  description: "Solusi profesional untuk pembuatan website, prototype IoT, aplikasi mobile, desain PCB, casing 3D, serta laporan/proposal magang dan tugas akhir.",
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon-32x32.png",
@@ -34,11 +34,11 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300">
+      <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300" suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange
         >
           {children}

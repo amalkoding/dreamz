@@ -3,34 +3,31 @@
 import React, { useState } from "react";
 import {
   Search,
-  FileText,
+  Laptop,
+  Cpu,
+  Smartphone,
+  Layers,
+  Box,
+  ClipboardCheck,
   GraduationCap,
   BookOpen,
-  Code,
-  Palette,
-  Video,
-  BarChart3,
   Presentation,
-  Brain,
-  Languages,
-  BookMarked,
-  RefreshCw,
-  ClipboardCheck,
-  Laptop,
-  FileCode,
+  Gamepad2,
   MessageSquare,
   AlertTriangle,
-  Layers,
+  Coins,
+  FileText,
   Clock,
-  Coins
+  RefreshCw,
+  Brain
 } from "lucide-react";
 
 interface ServiceItem {
   no: number;
   icon: React.ComponentType<{ className?: string }>;
   title: string;
+  description: string;
   price: string;
-  time: string;
 }
 
 export default function Services() {
@@ -39,140 +36,106 @@ export default function Services() {
   const services: ServiceItem[] = [
     {
       no: 1,
-      icon: FileText,
-      title: "Tugas Makalah/Essay",
-      price: "Mulai dari Rp 50.000",
-      time: "1–3 hari"
+      icon: Laptop,
+      title: "Website / Web Dashboard",
+      description: "Pembuatan website dan dashboard monitoring",
+      price: "Rp 690.000"
     },
     {
       no: 2,
-      icon: GraduationCap,
-      title: "Skripsi/Tesis/Disertasi",
-      price: "Mulai dari Rp 1.500.000",
-      time: "1–6 bulan"
+      icon: Cpu,
+      title: "Prototype / Alat IoT",
+      description: "Pembuatan alat IoT lengkap beserta firmware",
+      price: "Rp 950.000"
     },
     {
       no: 3,
-      icon: BookOpen,
-      title: "PR & Tugas Harian",
-      price: "Mulai dari Rp 25.000",
-      time: "1–2 hari"
+      icon: Smartphone,
+      title: "Aplikasi Mobile",
+      description: "Pembuatan aplikasi Android dan iOS",
+      price: "Rp 890.000"
     },
     {
       no: 4,
-      icon: Code,
-      title: "Pemrograman & Coding",
-      price: "Mulai dari Rp 100.000",
-      time: "2–7 hari"
+      icon: Layers,
+      title: "Desain PCB & Skematik",
+      description: "Desain rangkaian dan layout PCB",
+      price: "Rp 350.000"
     },
     {
       no: 5,
-      icon: Palette,
-      title: "Desain Grafis",
-      price: "Mulai dari Rp 50.000",
-      time: "1–3 hari"
+      icon: Box,
+      title: "Desain 3D / 2D & Casing",
+      description: "Desain mekanik dan casing alat",
+      price: "Rp 290.000"
     },
     {
       no: 6,
-      icon: Video,
-      title: "Edit Video",
-      price: "Mulai dari Rp 100.000",
-      time: "2–5 hari"
+      icon: ClipboardCheck,
+      title: "Laporan KP / Magang",
+      description: "Pembuatan laporan kerja praktik lengkap",
+      price: "Rp 450.000"
     },
     {
       no: 7,
-      icon: BarChart3,
-      title: "Olah Data & Statistik",
-      price: "Mulai dari Rp 150.000",
-      time: "2–5 hari"
+      icon: GraduationCap,
+      title: "Laporan Akhir / Skripsi",
+      description: "Pembuatan laporan tugas akhir atau skripsi full",
+      price: "Rp 750.000"
     },
     {
       no: 8,
-      icon: Presentation,
-      title: "PPT/Presentasi",
-      price: "Mulai dari Rp 50.000",
-      time: "1–2 hari"
+      icon: BookOpen,
+      title: "Proposal Tugas Akhir",
+      description: "Pembuatan proposal skripsi atau tugas akhir",
+      price: "Rp 350.000"
     },
     {
       no: 9,
-      icon: Brain,
-      title: "Ujian Online (UTS/UAS)",
-      price: "Mulai dari Rp 100.000",
-      time: "Sesuai jadwal ujian"
+      icon: Presentation,
+      title: "PPT Sidang & Presentasi",
+      description: "Pembuatan slide presentasi sidang",
+      price: "Rp 190.000"
     },
     {
       no: 10,
-      icon: Languages,
-      title: "Translate/Bahasa Asing",
-      price: "Mulai dari Rp 50.000",
-      time: "1–3 hari"
-    },
-    {
-      no: 11,
-      icon: BookMarked,
-      title: "Jurnal Review & Ringkasan",
-      price: "Mulai dari Rp 75.000",
-      time: "2–4 hari"
-    },
-    {
-      no: 12,
-      icon: RefreshCw,
-      title: "Paraphrase/Turnitin",
-      price: "Mulai dari Rp 30.000",
-      time: "1–2 hari"
-    },
-    {
-      no: 13,
-      icon: ClipboardCheck,
-      title: "Proposal & Laporan Magang/KKN",
-      price: "Mulai dari Rp 200.000",
-      time: "3–7 hari"
-    },
-    {
-      no: 14,
-      icon: Laptop,
-      title: "Akun E-Learning (SPADA, LMS)",
-      price: "Mulai dari Rp 50.000",
-      time: "1–7 hari"
-    },
-    {
-      no: 15,
-      icon: FileCode,
-      title: "Website/Landing Page",
-      price: "Mulai dari Rp 300.000",
-      time: "3–14 hari"
+      icon: Gamepad2,
+      title: "Game Sederhana",
+      description: "Pembuatan game 2D sederhana",
+      price: "Rp 790.000"
     }
   ];
 
   const filteredServices = services.filter((service) =>
-    service.title.toLowerCase().includes(searchQuery.toLowerCase())
+    service.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    service.description.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   const priceFactors = [
     {
       icon: Layers,
-      title: "Tingkat Kesulitan",
-      desc: "Klasifikasi tarif dibedakan berdasarkan jenjang pendidikan (S1 / S2 / S3)."
+      title: "Kompleksitas Proyek",
+      desc: "Tingkat kesulitan rancangan sistem (website, IoT, mobile) atau kompleksitas desain skematik PCB dan casing 3D."
     },
     {
       icon: Clock,
       title: "Deadline Pengerjaan",
-      desc: "Pemesanan dengan durasi waktu mendesak (express) akan disesuaikan dengan biaya ekstra."
+      desc: "Durasi waktu pengerjaan normal sesuai paket (3 hari - 5 minggu). Pengerjaan prioritas/express akan disesuaikan."
     },
     {
       icon: FileText,
-      title: "Volume Tugas",
-      desc: "Dihitung secara adil berdasarkan total jumlah halaman, baris kode, atau butir soal."
+      title: "Volume & Fitur",
+      desc: "Jumlah fitur/halaman aplikasi, jenis modul sensor hardware yang digunakan, atau volume laporan magang & tugas akhir."
     },
     {
       icon: RefreshCw,
-      title: "Ketentuan Revisi",
-      desc: "Batas cakupan revisi yang diminta dari draf pengerjaan awal."
+      title: "Batas Revisi",
+      desc: "Cakupan dan frekuensi revisi yang dibutuhkan untuk memastikan hasil proyek berjalan dengan sempurna."
     },
     {
       icon: Brain,
-      title: "Keahlian Khusus",
-      desc: "Kebutuhan atas bahasa asing, olah data statistik rumit, maupun integrasi sistem website kompleks."
+      title: "Integrasi Sistem",
+      desc: "Kebutuhan integrasi khusus seperti dashboard realtime, komunikasi firmware IoT, maupun mekanik casing."
     }
   ];
 
@@ -184,10 +147,10 @@ export default function Services() {
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <h2 className="text-xs uppercase tracking-widest text-primary font-bold">Katalog Layanan</h2>
           <h3 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground tracking-tight">
-            Tarif Jasa Joki Akademik
+            Tarif Jasa Layanan Akademik
           </h3>
           <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-            Dapatkan transparansi penuh terkait tarif mulai dari dan estimasi waktu pengerjaan untuk setiap jenis kebutuhan studi Anda.
+            Dapatkan transparansi penuh terkait tarif mulai dari untuk setiap kebutuhan pengerjaan proyek akademik, magang, dan tugas akhir Anda.
           </p>
         </div>
 
@@ -198,7 +161,7 @@ export default function Services() {
           </div>
           <input
             type="text"
-            placeholder="Cari jenis layanan joki..."
+            placeholder="Cari jenis layanan..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-border bg-card/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-300 shadow-sm"
@@ -215,9 +178,8 @@ export default function Services() {
                 <thead>
                   <tr className="border-b border-border/80 bg-secondary/15 text-xs uppercase tracking-wider font-bold text-muted-foreground">
                     <th className="py-5 px-6 w-16 text-center">No</th>
-                    <th className="py-5 px-6">Jenis Jasa Joki</th>
+                    <th className="py-5 px-6">Jenis Layanan</th>
                     <th className="py-5 px-6">Tarif Mulai Dari</th>
-                    <th className="py-5 px-6">Estimasi Waktu</th>
                     <th className="py-5 px-6 text-center w-36">Aksi</th>
                   </tr>
                 </thead>
@@ -237,9 +199,14 @@ export default function Services() {
                             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:scale-105 transition-transform duration-300">
                               <IconComponent className="h-5 w-5" />
                             </span>
-                            <span className="text-foreground font-bold text-base tracking-tight">
-                              {service.title}
-                            </span>
+                            <div className="flex flex-col">
+                              <span className="text-foreground font-bold text-base tracking-tight">
+                                {service.title}
+                              </span>
+                              <span className="text-muted-foreground text-xs font-normal">
+                                {service.description}
+                              </span>
+                            </div>
                           </div>
                         </td>
                         <td className="py-4 px-6">
@@ -247,14 +214,9 @@ export default function Services() {
                             {service.price}
                           </span>
                         </td>
-                        <td className="py-4 px-6">
-                          <span className="inline-flex rounded-xl bg-accent text-accent-foreground px-3 py-1.5 text-xs font-bold shadow-sm">
-                            {service.time}
-                          </span>
-                        </td>
                         <td className="py-4 px-6 text-center">
                           <a
-                            href={`https://wa.me/6287847290212?text=Halo%20Dreamzinc%21%20Saya%20tertarik%20dengan%20jasa%20${service.title}%20%28Estimasi%20${service.time}%29%20dengan%20kisaran%20harga%20${service.price}.`}
+                            href={`https://wa.me/6287847290212?text=Halo%20Dreamzinc%21%20Saya%20tertarik%20dengan%20jasa%20${encodeURIComponent(service.title)}%20dengan%20harga%20${encodeURIComponent(service.price)}.`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow hover:opacity-90 active:scale-95 transition-all duration-300 cursor-pointer"
@@ -278,13 +240,18 @@ export default function Services() {
                   <div key={service.no} className="p-6 space-y-4">
                     {/* Header */}
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <div className="flex items-start gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary mt-0.5">
                           <IconComponent className="h-5 w-5" />
                         </span>
-                        <h4 className="text-base font-extrabold text-foreground tracking-tight">
-                          {service.title}
-                        </h4>
+                        <div className="space-y-1">
+                          <h4 className="text-base font-extrabold text-foreground tracking-tight">
+                            {service.title}
+                          </h4>
+                          <p className="text-xs text-muted-foreground leading-relaxed">
+                            {service.description}
+                          </p>
+                        </div>
                       </div>
                       <span className="text-xs font-bold text-muted-foreground/60">
                         #{service.no}
@@ -292,7 +259,7 @@ export default function Services() {
                     </div>
 
                     {/* Meta badges */}
-                    <div className="grid grid-cols-2 gap-3.5 pt-2">
+                    <div className="pt-2">
                       <div className="space-y-1">
                         <div className="text-[10px] uppercase font-bold text-muted-foreground/80 tracking-wider">
                           Mulai Dari
@@ -301,26 +268,18 @@ export default function Services() {
                           {service.price}
                         </div>
                       </div>
-                      <div className="space-y-1">
-                        <div className="text-[10px] uppercase font-bold text-muted-foreground/80 tracking-wider">
-                          Estimasi Waktu
-                        </div>
-                        <div className="inline-block rounded-xl bg-accent text-accent-foreground px-3 py-1.5 text-xs font-bold">
-                          {service.time}
-                        </div>
-                      </div>
                     </div>
 
                     {/* Mobile WA Action */}
                     <div className="pt-4">
                       <a
-                        href={`https://wa.me/6287847290212?text=Halo%20Dreamzinc%21%20Saya%20tertarik%20dengan%20jasa%20${service.title}%20%28Estimasi%20${service.time}%29%20dengan%20kisaran%20harga%20${service.price}.`}
+                        href={`https://wa.me/6287847290212?text=Halo%20Dreamzinc%21%20Saya%20tertarik%20dengan%20jasa%20${encodeURIComponent(service.title)}%20dengan%20harga%20${encodeURIComponent(service.price)}.`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-bold text-primary-foreground shadow hover:opacity-90 active:scale-98 transition-all duration-300 cursor-pointer"
                       >
                         <MessageSquare className="h-4 w-4" />
-                        Pesan Jasa Joki
+                        Pesan Layanan
                       </a>
                     </div>
                   </div>

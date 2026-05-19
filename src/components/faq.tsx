@@ -13,28 +13,28 @@ export default function FAQ() {
 
   const faqs: FAQItem[] = [
     {
-      question: "Bagaimana cara menentukan harga akhir tugas saya?",
-      answer: "Harga akhir ditentukan secara transparan berdasarkan tingkat kesulitan tugas (tingkatan sekolah atau jenjang kuliah S1/S2/S3), batas waktu pengerjaan (deadline ekspres/kilat dikenakan biaya tambahan), jumlah halaman atau butir soal, serta kebutuhan software khusus (seperti coding pemrograman, olah data statistik SPSS/R, atau pembuatan landing page)."
+      question: "Bagaimana cara menentukan harga akhir layanan saya?",
+      answer: "Harga akhir ditentukan secara transparan berdasarkan jenis paket atau layanan yang dipilih (Tugas Kuliah, Magang/KP, atau Tugas Akhir), tingkat kompleksitas teknis (seperti pembuatan program website, prototype IoT, aplikasi mobile, desain PCB, atau casing 3D), serta batas waktu pengerjaan."
     },
     {
-      question: "Apakah pengerjaan coding, desain grafis, dan website juga mendapatkan garansi?",
-      answer: "Tentu saja! Seluruh pengerjaan bidang teknis seperti pembuatan program/coding, pembuatan website, desain grafis, hingga pengeditan video memiliki garansi sistem berjalan. Tim ahli kami akan mendampingi Anda hingga file program atau desain dapat berjalan dengan baik dan sesuai dengan brief instruksi awal Anda."
+      question: "Apakah pembuatan website, aplikasi mobile, dan prototype IoT memiliki garansi?",
+      answer: "Tentu saja! Seluruh proyek teknis seperti pembuatan website/dashboard, aplikasi Android/iOS, prototype IoT lengkap beserta firmware, desain PCB, hingga desain casing 3D mendapatkan garansi sistem berjalan. Tim kami akan mendampingi Anda sampai sistem berjalan dengan baik sesuai spesifikasi yang disepakati."
     },
     {
-      question: "Berapa lama waktu pengerjaan tugas akhir (Skripsi/Tesis/Disertasi)?",
-      answer: "Pengerjaan tugas akhir skala besar umumnya berkisar antara 1 s.d 6 bulan. Proses pengerjaan kami lakukan secara modular (per Bab) sehingga Anda memiliki waktu luang untuk mempelajari materi pengerjaan, mengajukannya ke dosen pembimbing, serta meminta revisi berkala jika diperlukan."
+      question: "Berapa lama estimasi waktu pengerjaan untuk setiap paket?",
+      answer: "Estimasi waktu pengerjaan disesuaikan dengan skala paket: Paket Tugas Kuliah berkisar antara 3–7 hari, Paket Magang / KP berkisar antara 1–2 minggu, dan Paket Tugas Akhir / Skripsi berkisar antara 3–5 minggu."
     },
     {
-      question: "Apakah hasil pengerjaan makalah/skripsi orisinal dan bebas plagiasi?",
-      answer: "100% Orisinal. Kami sangat menjaga integritas akademis Anda. Setiap makalah, esai, proposal, dan tugas akhir ditulis dari nol oleh tim ahli penulisan kami. Kami juga menyertakan bukti cek Turnitin resmi gratis dan melakukan parafrase manual tepercaya untuk memastikan kemiripan di bawah batas toleransi kampus Anda."
+      question: "Apakah laporan tugas akhir dan proposal bebas dari plagiasi?",
+      answer: "100% Orisinal. Kami menjaga integritas akademis Anda. Setiap pembuatan laporan Magang/KP, proposal, maupun laporan akhir ditulis dari nol oleh tim kami. Kami juga melengkapi pengerjaan dengan pengecekan plagiasi Turnitin untuk memastikan hasil pengerjaan aman."
     },
     {
-      question: "Apakah kerahasiaan identitas dan data pribadi saya terjamin?",
-      answer: "Keamanan privasi Anda adalah komitmen mutlak kami. Seluruh berkas tugas, draf hasil pengerjaan, data diri pribadi, institusi pendidikan, hingga histori chat WhatsApp Anda dengan admin dijamin 100% aman, rahasia, dan akan dihapus dari basis data kami setelah transaksi dinyatakan selesai."
+      question: "Apakah kerahasiaan identitas proyek saya terjamin?",
+      answer: "Keamanan privasi Anda adalah prioritas kami. Seluruh detail proyek, identitas pribadi, file draf pengerjaan, hingga histori chat WhatsApp Anda dengan admin dijamin 100% aman, rahasia, dan tidak akan disebarluaskan."
     },
     {
       question: "Bagaimana sistem pembayaran yang berlaku di Dreamzinc?",
-      answer: "Kami memberlakukan sistem DP (Down Payment) sebesar 50% di awal sebagai komitmen pemesanan untuk memulai pengerjaan oleh tim ahli. Setelah tugas selesai, kami akan mengirimkan cuplikan (screenshot/video/bukti) hasil pengerjaan. Setelah Anda melakukan pelunasan sisa biaya, seluruh file pengerjaan final akan dikirimkan seketika."
+      answer: "Kami memberlakukan sistem DP (Down Payment) sebesar 50% di awal sebagai komitmen pemesanan untuk memulai pengerjaan. Setelah proyek selesai, kami akan mengirimkan bukti hasil pengerjaan (video demo/tangkapan layar/draf). Setelah Anda melakukan pelunasan sisa biaya, seluruh file final, laporan, dan source code akan langsung dikirimkan."
     }
   ];
 

@@ -1,93 +1,129 @@
 "use client";
 
 import React from "react";
-import {
-  MessageSquare,
-  ArrowRight,
-  Star,
-  Clock,
-  Users
-} from "lucide-react";
+import { ArrowRight, ShieldCheck, Terminal, ArrowUpRight } from "lucide-react";
+import { getWhatsAppUrl } from "@/lib/constants";
 
 export default function Hero() {
-  return (
-    <section className="relative flex min-h-[95vh] items-center justify-center overflow-hidden px-6 py-28 bg-gradient-to-b from-background to-secondary/20 transition-colors">
-      
-      {/* Background Mesh Glows */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[55vw] h-[55vw] rounded-full bg-primary/10 blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[55vw] h-[55vw] rounded-full bg-accent/10 blur-[130px] pointer-events-none" />
+  const techStack = [
+    "Next.js",
+    "React",
+    "Laravel",
+    "Python",
+    "Tailwind",
+    "C++ / Arduino",
+    "MySQL",
+    "IoT / ESP32",
+  ];
 
-      <div className="relative z-10 mx-auto max-w-4xl text-center space-y-8 md:space-y-10">
-        
-        {/* Academic Tag */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
-          <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse" />
-          Partner Akademik Tepercaya & Profesional
+  const waHeroUrl = getWhatsAppUrl(
+    "Halo Dreamzinc! Saya mahasiswa Teknik/Informatika dan ingin konsultasi mengenai scope proyek skripsi/tugas akhir saya."
+  );
+
+  return (
+    <section className="relative px-4 sm:px-6 pt-16 pb-20 md:pt-24 md:pb-28 border-b border-border/70">
+      <div className="mx-auto max-w-5xl">
+
+        {/* Monospaced Meta Header */}
+        <div className="flex items-center gap-2 mb-6">
+          <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
+            [Jasa Skripsi & Tugas Akhir]
+          </span>
+          <span className="text-border">/</span>
+          <span className="font-mono text-[11px] text-foreground font-medium">
+            Khusus Anak IT
+          </span>
         </div>
 
-        {/* Main Headline */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-foreground leading-[1.1] max-w-3xl mx-auto">
-          Stuck di Tugas Kuliah, Magang, atau{" "}
-          <span className="bg-gradient-to-r from-primary to-accent-foreground bg-clip-text text-transparent">
-            Tugas Akhir?
-          </span>
+        {/* Main Headline - Sharp, Editorial, High Contrast */}
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-foreground leading-[1.12] max-w-4xl">
+          Skripsi IT kamu, kami bantu kerjakan sampai ACC.
         </h1>
 
         {/* Subtitle */}
-        <p className="mx-auto max-w-xl text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed font-semibold">
-          100+ mahasiswa terbantu. Harga bersahabat mulai dari <span className="font-extrabold text-foreground">Rp190.000</span>. Bisa nego & bayar bertahap!
+        <p className="mt-6 text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed font-normal">
+          Dari bikin program, rakit hardware IoT, sampai bantu nulis laporan dan latihan sidang — semua kami dampingi.
         </p>
 
+        {/* Guarantee Callout (Flat, Crisp, Minimalist) */}
+        <div className="mt-8 rounded-lg border border-border bg-card p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 max-w-3xl">
+          <div className="flex items-start gap-3">
+            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded border border-border bg-secondary text-foreground">
+              <ShieldCheck className="h-4 w-4" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-xs font-semibold uppercase text-foreground">
+                  Garansi Revisi 3x Gratis
+                </span>
+                <span className="rounded bg-secondary px-1.5 py-0.2 font-mono text-[10px] text-muted-foreground">
+                  INCLUDED
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-muted-foreground leading-normal">
+                3 kali revisi gratis. Lebih dari itu? Biaya menyesuaikan tingkat kesulitan tambahan.
+              </p>
+            </div>
+          </div>
+          <span className="font-mono text-[11px] text-muted-foreground shrink-0 hidden md:block">
+            SLOT: AKTIF
+          </span>
+        </div>
+
         {/* CTAs */}
-        <div className="flex flex-col sm:flex-row gap-4 items-center justify-center max-w-md mx-auto">
+        <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-md">
           <a
-            href="https://wa.me/6287847290212"
+            href="#kalkulator"
+            className="inline-flex items-center justify-center gap-2 rounded-md bg-foreground text-background hover:bg-foreground/90 px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-tight transition-all"
+          >
+            <span>Hitung Estimasi Biaya</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+
+          <a
+            href={waHeroUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-2xl bg-primary px-8 py-4 text-base font-bold text-primary-foreground shadow-lg shadow-primary/20 hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-background hover:bg-secondary/40 text-foreground px-5 py-2.5 text-xs sm:text-sm font-medium transition-all"
           >
-            <MessageSquare className="h-5 w-5" />
-            Chat WhatsApp
-          </a>
-          <a
-            href="#harga"
-            className="flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-2xl border-2 border-border bg-card/50 px-8 py-4 text-base font-bold text-foreground backdrop-blur hover:bg-secondary/50 active:bg-secondary/75 transition-all duration-350 cursor-pointer"
-          >
-            Lihat Harga
-            <ArrowRight className="h-4 w-4" />
+            <span>Konsultasi Scope WA</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" />
           </a>
         </div>
 
-        {/* Trust Badges */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-10 border-t border-border/60 max-w-3xl mx-auto">
-          <div className="flex items-center justify-center gap-3 px-4 py-3 rounded-2xl bg-card/40 border border-border/40 backdrop-blur-sm shadow-sm">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <Users className="h-5 w-5" />
-            </div>
-            <div className="text-left">
-              <div className="text-sm font-extrabold text-foreground">100+ Mahasiswa</div>
-              <div className="text-xs text-muted-foreground">Telah Terbantu</div>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-center gap-3 px-4 py-3 rounded-2xl bg-card/40 border border-border/40 backdrop-blur-sm shadow-sm">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500">
-              <Star className="h-5 w-5 fill-current" />
-            </div>
-            <div className="text-left">
-              <div className="text-sm font-extrabold text-foreground">4.9/5 Rating</div>
-              <div className="text-xs text-muted-foreground">Kepuasan Klien</div>
+        {/* Tech Stack Strip */}
+        <div className="mt-14 pt-8 border-t border-border/60">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+            <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider shrink-0 flex items-center gap-1.5">
+              <Terminal className="h-3 w-3" />
+              Stack Utama:
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {techStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded border border-border bg-secondary/30 px-2.5 py-1 font-mono text-[11px] text-foreground/80 hover:text-foreground hover:border-foreground/30 transition-colors"
+                >
+                  {tech}
+                </span>
+              ))}
             </div>
           </div>
+        </div>
 
-          <div className="flex items-center justify-center gap-3 px-4 py-3 rounded-2xl bg-card/40 border border-border/40 backdrop-blur-sm shadow-sm">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-accent-foreground">
-              <Clock className="h-5 w-5" />
-            </div>
-            <div className="text-left">
-              <div className="text-sm font-extrabold text-foreground">Respon 24 Jam</div>
-              <div className="text-xs text-muted-foreground">Cepat & Siap Sedia</div>
-            </div>
+        {/* Metrics Bar */}
+        <div className="mt-8 grid grid-cols-3 gap-4 max-w-xl">
+          <div className="border-l border-border pl-3">
+            <div className="font-mono text-base sm:text-lg font-bold text-foreground">150+</div>
+            <div className="text-[11px] text-muted-foreground">Proyek Selesai</div>
+          </div>
+          <div className="border-l border-border pl-3">
+            <div className="font-mono text-base sm:text-lg font-bold text-foreground">4.9/5.0</div>
+            <div className="text-[11px] text-muted-foreground">Rating Klien</div>
+          </div>
+          <div className="border-l border-border pl-3">
+            <div className="font-mono text-base sm:text-lg font-bold text-foreground">3x</div>
+            <div className="text-[11px] text-muted-foreground">Revisi Gratis</div>
           </div>
         </div>
 

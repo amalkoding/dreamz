@@ -1,184 +1,158 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useTheme } from "next-themes";
-import { Sun, Moon, Menu, X, MessageSquare, Coins } from "lucide-react";
+import { Sun, Moon, Menu, X, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { getWhatsAppUrl } from "@/lib/constants";
 
 export default function Navbar() {
-  const { theme, setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const { setTheme, resolvedTheme } = useTheme();
+  const mounted = React.useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setMounted(true);
-    }, 0);
-    return () => clearTimeout(timer);
-  }, []);
 
   const toggleTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
 
   const navLinks = [
-    { label: "Layanan", href: "#layanan" },
-    { label: "Harga", href: "#harga" },
+    { label: "Workflow", href: "#workflow" },
+    { label: "Calculator", href: "#kalkulator" },
+    { label: "Projects", href: "#portfolio" },
+    { label: "Reviews", href: "#testimoni" },
     { label: "FAQ", href: "#faq" },
   ];
 
+  const defaultWaUrl = getWhatsAppUrl(
+    "Halo Dreamzinc! Saya mahasiswa Teknik/Informatika dan ingin konsultasi mengenai proyek tugas akhir/skripsi saya."
+  );
+
   return (
     <>
-      <nav className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md transition-all">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        {/* Logo */}
-        <a href="#" className="flex items-center gap-2 group">
-          <span className="text-2xl font-extrabold tracking-tight text-foreground transition-colors hover:text-primary">
-            Dreamzinc
-          </span>
-        </a>
-
-        {/* Desktop nav links */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-
-        {/* Desktop actions */}
-        <div className="hidden md:flex items-center gap-4">
-          {/* Theme Toggle */}
-          <button
-            onClick={toggleTheme}
-            className="rounded-lg p-2 text-muted-foreground hover:bg-muted transition-colors cursor-pointer"
-            aria-label="Toggle Theme"
-          >
-            {mounted && resolvedTheme === "dark" ? (
-              <Sun className="h-5 w-5 text-amber-500" />
-            ) : (
-              <Moon className="h-5 w-5" />
-            )}
-          </button>
-
-          {/* Cari Cuan CTA */}
-          <a
-            id="navbar-cari-cuan-desktop"
-            href="https://docs.google.com/forms/d/e/1FAIpQLSd5XwhWnPEfLi_nBIv2o53b6WwPD8K2Md1DKSZtS3zlgTxS0w/viewform?usp=publish-editor"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-5 py-2.5 text-sm font-bold text-amber-600 dark:text-amber-400 shadow-xs hover:bg-amber-500/20 active:scale-98 transition-all duration-300"
-          >
-            <Coins className="h-4 w-4" />
-            Cari Cuan
+      <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/90 backdrop-blur-md transition-colors">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 h-14">
+          
+          {/* Brand */}
+          <a href="#" className="flex items-center gap-2.5 group">
+            <Image
+              src="/android-chrome-512x512.png"
+              alt="Dreamzinc Logo"
+              width={20}
+              height={20}
+              className="h-5 w-5 rounded-sm"
+            />
+            <span className="font-mono text-sm font-semibold tracking-tight text-foreground">
+              dreamzinc<span className="text-muted-foreground">.id</span>
+            </span>
+            <span className="hidden sm:inline-flex items-center rounded border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+              lab/v2.4
+            </span>
           </a>
 
-          {/* WA CTA */}
-          <a
-            href="https://wa.me/6287847290212"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-sm hover:opacity-90 active:scale-98 transition-all duration-300"
-          >
-            <MessageSquare className="h-4 w-4" />
-            Pesan
-          </a>
-        </div>
-
-        {/* Mobile Navbar Hamburger & Toggle */}
-        <div className="flex items-center gap-3 md:hidden">
-          {/* Theme Toggle Mobile */}
-          <button
-            onClick={toggleTheme}
-            className="rounded-lg p-2 text-muted-foreground hover:bg-muted transition-colors cursor-pointer"
-            aria-label="Toggle Theme"
-          >
-            {mounted && resolvedTheme === "dark" ? (
-              <Sun className="h-5 w-5 text-amber-500" />
-            ) : (
-              <Moon className="h-5 w-5" />
-            )}
-          </button>
-
-          {/* Menu button */}
-          <button
-            onClick={() => setIsMenuOpen(true)}
-            className="rounded-lg p-2 text-foreground hover:bg-muted transition-all cursor-pointer"
-          >
-            <Menu className="h-6 w-6" />
-          </button>
-        </div>
-      </div>
-    </nav>
-
-    {/* Mobile Drawer (Sheet styled from scratch) - Rendered outside <nav> to prevent backdrop-filter stacking issues */}
-    {isMenuOpen && (
-      <div className="fixed inset-0 z-[100] flex justify-end">
-        {/* Backdrop overlay */}
-        <div
-          className="fixed inset-0 bg-foreground/25 backdrop-blur-xs animate-fade-in cursor-pointer"
-          onClick={() => setIsMenuOpen(false)}
-        />
-
-        {/* Drawer content */}
-        <div className="relative z-10 w-full max-w-xs h-full bg-card text-card-foreground p-6 shadow-2xl flex flex-col justify-between border-l border-border/80 animate-slide-in">
-          <div>
-            <div className="flex items-center justify-between mb-8">
-              <span className="text-xl font-extrabold text-foreground">Dreamzinc</span>
-              <button
-                onClick={() => setIsMenuOpen(false)}
-                className="rounded-lg p-2 text-muted-foreground hover:bg-muted transition-colors cursor-pointer"
+          {/* Nav Links */}
+          <nav className="hidden md:flex items-center gap-6">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
+                {link.label}
+              </a>
+            ))}
+          </nav>
 
-            {/* Vertical Links */}
-            <div className="flex flex-col gap-5">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  className="text-base font-semibold text-foreground hover:text-primary transition-colors border-b border-border/50 pb-3"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
+          {/* Right Actions */}
+          <div className="flex items-center gap-2.5">
+            <button
+              onClick={toggleTheme}
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-border text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-all cursor-pointer"
+              aria-label="Toggle Theme"
+            >
+              {mounted && resolvedTheme === "dark" ? (
+                <Sun className="h-3.5 w-3.5" />
+              ) : (
+                <Moon className="h-3.5 w-3.5" />
+              )}
+            </button>
+
+            <a
+              href={defaultWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-md bg-foreground text-background hover:bg-foreground/90 px-3.5 py-1.5 text-xs font-semibold tracking-tight transition-all"
+            >
+              <span>Konsultasi WA</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+
+            {/* Mobile hamburger */}
+            <button
+              onClick={() => setIsMenuOpen(true)}
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-border text-foreground md:hidden cursor-pointer"
+              aria-label="Open menu"
+            >
+              <Menu className="h-4 w-4" />
+            </button>
           </div>
 
-          {/* CTA buttons in drawer */}
-          <div className="mt-auto flex flex-col gap-3">
-            <a
-              id="navbar-cari-cuan-mobile"
-              href="https://docs.google.com/forms/d/e/1FAIpQLSd5XwhWnPEfLi_nBIv2o53b6WwPD8K2Md1DKSZtS3zlgTxS0w/viewform?usp=publish-editor"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsMenuOpen(false)}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-5 py-3.5 text-sm font-bold text-amber-600 dark:text-amber-400 shadow-xs hover:bg-amber-500/20 active:scale-98 transition-all duration-300"
-            >
-              <Coins className="h-4 w-4" />
-              Cari Cuan
-            </a>
-            <a
-              href="https://wa.me/6287847290212"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsMenuOpen(false)}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-primary-foreground shadow-sm hover:opacity-90 transition-all duration-300"
-            >
-              <MessageSquare className="h-4 w-4" />
-              Chat WhatsApp
-            </a>
+        </div>
+      </header>
+
+      {/* Mobile Drawer */}
+      {isMenuOpen && (
+        <div className="fixed inset-0 z-[100] flex justify-end md:hidden">
+          <div
+            className="fixed inset-0 bg-background/80 backdrop-blur-xs animate-fade-in"
+            onClick={() => setIsMenuOpen(false)}
+          />
+          <div className="relative z-10 w-full max-w-xs h-full bg-background border-l border-border p-6 flex flex-col justify-between animate-slide-in">
+            <div>
+              <div className="flex items-center justify-between pb-4 border-b border-border mb-6">
+                <span className="font-mono text-sm font-bold text-foreground">
+                  dreamzinc<span className="text-muted-foreground">.id</span>
+                </span>
+                <button
+                  onClick={() => setIsMenuOpen(false)}
+                  className="p-1 text-muted-foreground hover:text-foreground"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="flex flex-col gap-1">
+                {navLinks.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="py-2.5 px-3 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-6 border-t border-border">
+              <a
+                href={defaultWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex w-full items-center justify-center gap-1.5 rounded-md bg-foreground text-background py-2.5 text-xs font-semibold"
+              >
+                <span>Konsultasi WhatsApp</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
         </div>
-      </div>
-    )}
-  </>
-);
+      )}
+    </>
+  );
 }

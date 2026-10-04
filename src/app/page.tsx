@@ -1,19 +1,22 @@
-import React from "react";
 import Navbar from "@/components/navbar";
 import Hero from "@/components/hero";
-import Services from "@/components/services";
-import Pricing from "@/components/pricing";
+import Workflow from "@/components/Workflow";
+import PriceCalculator from "@/components/PriceCalculator";
+import Portfolio from "@/components/Portfolio";
+import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/faq";
 import Footer from "@/components/footer";
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-background text-foreground antialiased selection:bg-foreground/20 selection:text-foreground">
       <Navbar />
       <main className="flex-grow">
         <Hero />
-        <Services />
-        <Pricing />
+        <Workflow />
+        <PriceCalculator />
+        <Portfolio />
+        <Testimonials />
         <FAQ />
       </main>
       <Footer />
